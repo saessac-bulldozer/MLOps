@@ -1,0 +1,126 @@
+parking_lot:
+  parking_lot_id:
+    type: string
+    description: "주차장관리번호 또는 코드"
+    alias: 
+     - 주차장코드
+  name:
+    type: string
+    alias: 
+     - 주차장명
+  si:
+    type: string
+    description: "시"
+    default: 서울시
+    process:
+      column: 주소
+      func: extract_si
+  gu:
+    type: string
+    description: "자치구"
+    process:
+      column: 주소
+      func: extract_gu
+  dong:
+    type: string
+    description: "동(가능하면 주소에서 파싱)"
+    process:
+      column: 주소
+      func: extract_dong
+
+  latitude:
+    type: float
+    description: "위도(WGS84)"
+    alias:
+     - 위도
+  longitude:
+    type: float
+    description: "경도(WGS84)"
+    alias:
+      - 경도
+
+  parking_category:
+    type: string
+    description: "공영/민영/민간위탁"
+    default:
+      - 공영
+  parking_type:
+    type: string
+    description: "노상/노외"
+    process:
+      column: 주차장 종류명
+      func: extract_type
+  operation_type:
+    type: string
+    description: "시간제/거주자/버스전용/혼합"
+    process:
+      column: 
+
+  is_public:
+    type: bool
+    description: "공영 여부(parking_category == '공영')"
+  is_free:
+    type: bool
+    description: "무료 여부(유무료구분명 + 요금 0)"
+
+  capacity_total:
+    type: int
+    description: "총 주차면수"
+    alias:
+      - 주차구획수
+  has_disabled_zone:
+    type: bool
+    description: "장애인전용 주차구역 보유 여부"
+
+  payment_methods:
+    type: string
+    description: "결제수단 텍스트"
+  has_monthly_pass:
+    type: bool
+    description: "월정기권 여부(요금 > 0)"
+  monthly_pass_fee:
+    type: int
+    description: "월정기권 요금"
+
+  data_source:
+    type: string
+    description: "서울시_공영안내 / 금천구 / 동대문구 등"
+  reference_date:
+    type: date
+    description: "데이터 기준일"
+
+parking_fee:
+  base_fee:
+    type: int
+    description: "기본 주차 요금(원)"
+  base_time_min:
+    type: int
+    description: "기본 시간(분)"
+  add_fee:
+    type: int
+    description: "추가 단위 요금(원)"
+  add_time_min:
+    type: int
+    description: "추가 단위 시간(분)"
+  daily_max_fee:
+    type: int
+    description: "일 최대 요금(원, 없으면 NULL/0)"
+
+  weekday_open_time_min:
+    type: int
+    description: "평일 오픈 시각(분, 예: 540)"
+  weekday_close_time_min:
+    type: int
+    description: "평일 마감 시각(분)"
+  sat_open_time_min:
+    type: int
+    description: "토요일 오픈 시각(분)"
+  sat_close_time_min:
+    type: int
+    description: "토요일 마감 시각(분)"
+  holiday_open_time_min:
+    type: int
+    description: "공휴일 오픈 시각(분)"
+  holiday_close_time_min:
+    type: int
+    description: "공휴일 마감 시각(분)"
