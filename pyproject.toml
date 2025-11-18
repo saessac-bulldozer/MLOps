@@ -1,0 +1,15 @@
+[project]
+name = "bulldozer-mlops"
+version = "0.1.0"
+description = "Repository for data preprocessing and MLOps pipelines in the Bulldozer project"
+readme = "README.md"
+requires-python = ">=3.11"
+dependencies = []
+
+[dependency-groups]
+dev = [
+    "jupyter>=1.1.1",
+    "pandas>=2.3.3",
+    "pytest>=9.0.1",
+    "ruff>=0.14.5",
+]
